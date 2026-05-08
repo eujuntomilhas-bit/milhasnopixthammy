@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gabriela&family=Caveat:wght@400;600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel — Eu Junto Milhas (533798645348320) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '533798645348320');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=533798645348320&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- Fim Meta Pixel -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -124,44 +143,77 @@
 
     /* ══ FOTO SIMPLES (sem texto) ══ */
     .foto-simples { height: 500px; overflow: hidden; }
-    .foto-simples img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .foto-simples img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 
     .foto-simples--monaco { height: 420px; }
-    .foto-simples--monaco img { object-position: center 40%; }
+    /* Galeria de viagens — 3 fotos lado a lado, sem corte */
+    .galeria-viagens {
+      display: flex;
+      gap: 0;
+      background: #0f1e0f;
+      overflow: hidden;
+    }
+    .galeria-viagens__item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0f1e0f;
+    }
+    .galeria-viagens__item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
 
-    /* Foto com texto sobreposto */
-    .foto-com-texto { position: relative; height: 520px; overflow: hidden; }
-    .foto-com-texto img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    /* ══ FOTO COM TEXTO — proporção áurea ══
+       Altura: 61.8vh (~618px). Texto na linha 61.8% de cima = zona áurea inferior.
+       Overlay: transparente no topo, escuro na base — preserva a foto no topo. */
+    .foto-com-texto { position: relative; height: 61.8vh; min-height: 480px; overflow: hidden; }
+    .foto-com-texto img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
     .foto-com-texto__overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(10,22,10,0.35) 0%, rgba(10,22,10,0.82) 100%);
-      display: flex; align-items: flex-end;
+      /* Overlay começa transparente, fica totalmente escuro nos últimos 45% */
+      background: linear-gradient(
+        to bottom,
+        rgba(10,22,10,0) 0%,
+        rgba(10,22,10,0) 38.2%,
+        rgba(10,22,10,0.72) 61.8%,
+        rgba(10,22,10,0.92) 100%
+      );
+      display: flex;
+      /* Texto posicionado na linha áurea (61.8% do topo) */
+      align-items: flex-end;
     }
     .foto-com-texto__conteudo {
-      padding: 3rem 5%;
-      color: var(--branco);
-      max-width: 780px;
-      margin: 0 auto;
       width: 100%;
+      padding: 2.5rem 5%;
+      color: var(--branco);
       text-align: center;
     }
-    .foto-com-texto__conteudo p {
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
-      color: rgba(255,255,255,0.92);
-      margin-bottom: 0.6rem;
-      line-height: 1.6;
-      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
-    }
-    .foto-com-texto__conteudo strong {
+    /* Linha de dobra: frase de atenção (maior, serif) */
+    .foto-com-texto__headline {
+      font-family: var(--font-titulo);
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
       color: var(--branco);
-      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-      display: block;
-      margin-top: 0.4rem;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.8);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
     }
-
-    /* Dubrovnik centralizada */
-    .foto-simples--dubrovnik img { object-position: center center; }
+    /* Linha de apoio: texto menor abaixo */
+    .foto-com-texto__sub {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+      max-width: 580px;
+      margin: 0 auto;
+    }
 
     /* ══ MECANISMO ══ */
     .mecanismo { background: var(--verde-musgo); color: var(--branco); }
@@ -199,7 +251,23 @@
     .hon-faz strong { color: var(--verde-musgo); }
 
     /* ══ PARA QUEM É ══ */
-    .para-quem { background: #ede9e3; }
+    .para-quem {
+      position: relative;
+      background-image: url('fotos/nice.jpg');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center center;
+    }
+    .para-quem::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 22, 10, 0.72);
+      z-index: 0;
+    }
+    .para-quem .container { position: relative; z-index: 1; }
+    .para-quem__header h2 { color: var(--ambar) !important; text-shadow: 0 2px 16px rgba(0,0,0,0.9); }
+    .para-quem__header .caveat { color: var(--ambar); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
     .para-quem__header { text-align: center; margin-bottom: 2.5rem; }
     .para-quem__header h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--verde-musgo); margin-bottom: 0.5rem; }
 
@@ -238,17 +306,21 @@
     .depoimentos__header h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); color: var(--verde-musgo); margin-bottom: 0.6rem; }
     .depoimentos__header p { font-size: 0.95rem; color: #666; max-width: 560px; margin: 0 auto; }
 
-    .depo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-    .depo-card { background: var(--branco); border-radius: 16px; padding: 1.8rem; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
-    .depo-card__aspas { font-family: var(--font-titulo); font-size: 3rem; color: var(--terracota); line-height: 0.8; margin-bottom: 0.8rem; }
-    .depo-card__texto { font-size: 0.97rem; color: #444; line-height: 1.7; margin-bottom: 1.2rem; }
-    .depo-card__tag { display: inline-block; background: #f0ece6; color: var(--verde-musgo); font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .depo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.8rem; }
+    .depo-card {
+      background: var(--branco); border-radius: 20px;
+      overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .depo-card:hover { transform: translateY(-4px); }
+    .depo-card img { width: 100%; height: auto; display: block; }
 
     /* ══ QUEM ENSINA ══ */
     .quem-ensina { background: var(--offwhite); }
     .quem-ensina .container-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-    .qe-foto { border-radius: 20px; overflow: hidden; height: 540px; }
-    .qe-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .qe-fotos { display: flex; gap: 1rem; align-items: flex-start; }
+    .qe-foto { border-radius: 20px; overflow: hidden; flex: 1; }
+    .qe-foto img { width: 100%; height: auto; display: block; object-fit: contain; }
     .qe-texto .caveat { margin-bottom: 0.5rem; }
     .qe-texto h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--verde-musgo); margin-bottom: 0.2rem; }
     .qe-subtitulo { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracota); margin-bottom: 1.2rem; }
@@ -317,7 +389,8 @@
       .mec-cards { grid-template-columns: 1fr; }
       .para-grid { grid-template-columns: 1fr; }
       .quem-ensina .container-wide { grid-template-columns: 1fr; }
-      .qe-foto { height: 320px; }
+      .qe-fotos { flex-direction: row; }
+      .galeria-viagens { flex-direction: column; }
       .qe-stats { grid-template-columns: 1fr 1fr; }
       .foto-simples { height: 300px; }
       .foto-simples--monaco { height: 260px; }
@@ -406,9 +479,8 @@
   <img src="fotos/executiva air france.jpeg" alt="Assento executivo Air France" />
   <div class="foto-com-texto__overlay">
     <div class="foto-com-texto__conteudo">
-      <p>Você usa o cartão, vê os pontos acumulando… e na hora de emitir a passagem, ainda falta uma eternidade.</p>
-      <p>Não é falta de esforço. É que o sistema do cartão foi projetado para acumular devagar. Quanto maior o dólar, menor o rendimento — e você não controla nenhuma dessas variáveis.</p>
-      <strong>O problema não é você. É o caminho que te ensinaram a usar.</strong>
+      <p class="foto-com-texto__headline">O problema não é você. É o caminho que te ensinaram a usar.</p>
+      <p class="foto-com-texto__sub">Você usa o cartão, vê os pontos acumulando… e na hora de emitir a passagem, ainda falta uma eternidade. Não é falta de esforço. É que o sistema do cartão foi projetado para acumular devagar. Quanto maior o dólar, menor o rendimento — e você não controla nenhuma dessas variáveis.</p>
     </div>
   </div>
 </div>
@@ -610,8 +682,16 @@
      FOTO ASPIRACIONAL — Dubrovnik
      (entre aulas e depoimentos)
 ══════════════════════════════ -->
-<div class="foto-simples foto-simples--dubrovnik">
-  <img src="fotos/dubrovnik.jpeg" alt="Bruna Araujo em Dubrovnik, Croácia" />
+<div class="galeria-viagens">
+  <div class="galeria-viagens__item">
+    <img src="fotos/dubrovnik.jpeg" alt="Bruna Araujo em Dubrovnik, Croácia" />
+  </div>
+  <div class="galeria-viagens__item">
+    <img src="fotos/foto em persepolis.jpeg" alt="Bruna Araujo em Persépolis, Irã" />
+  </div>
+  <div class="galeria-viagens__item">
+    <img src="fotos/deserto Irã.JPG" alt="Bruna Araujo no deserto do Irã" />
+  </div>
 </div>
 
 <!-- ══════════════════════════════
@@ -626,19 +706,13 @@
     </div>
     <div class="depo-grid">
       <div class="depo-card">
-        <div class="depo-card__aspas">"</div>
-        <p class="depo-card__texto">Nunca tinha entrado num portal de recompensa na vida. Segui o passo a passo, fiz a primeira compra no Esfera e em menos de 30 dias caíram 3.400 pontos. Fiz compras de mercado que eu faria de qualquer jeito.</p>
-        <span class="depo-card__tag">Primeira compra no portal — 3.400 pontos em 30 dias</span>
+        <img src="depoimentos/nicole.jpeg" alt="Depoimento — Nicole Lima: Estou amando o curso, muito didática e objetiva" />
       </div>
       <div class="depo-card">
-        <div class="depo-card__aspas">"</div>
-        <p class="depo-card__texto">Fui pra Europa em classe executiva usando milhas. Voltei e já comecei a acumular pro próximo. Esse método virou hábito — não tem mais como comprar do jeito antigo sabendo o que sei agora.</p>
-        <span class="depo-card__tag">Europa em executiva — já acumulando para a próxima</span>
+        <img src="depoimentos/acumulo.jpeg" alt="Depoimento — Juntar pontos é muito fácil, quando menos espera já tem 100 mil na Livelo" />
       </div>
       <div class="depo-card">
-        <div class="depo-card__aspas">"</div>
-        <p class="depo-card__texto">Tive acesso à sala VIP pela primeira vez. Parecia coisa de outro mundo — e eu fiz isso com milhas acumuladas em compras de supermercado e pet. Não gastei um real a mais do que já gastaria.</p>
-        <span class="depo-card__tag">Sala VIP com milhas — sem gastar mais do que o habitual</span>
+        <img src="depoimentos/igniorancia custa caro.jpeg" alt="Depoimento — A ignorância custa caríssimo, comprei máquina de lavar e podia estar viajando para Europa com as milhas" />
       </div>
     </div>
   </div>
@@ -649,8 +723,13 @@
 ══════════════════════════════ -->
 <section class="quem-ensina">
   <div class="container-wide">
-    <div class="qe-foto">
-      <img src="fotos/execklm.JPG" alt="Bruna Araujo na classe executiva KLM" />
+    <div class="qe-fotos">
+      <div class="qe-foto">
+        <img src="fotos/foto com passaporte.jpeg" alt="Bruna Araujo com passaporte brasileiro" />
+      </div>
+      <div class="qe-foto">
+        <img src="fotos/execklm.JPG" alt="Bruna Araujo na classe executiva KLM" />
+      </div>
     </div>
     <div class="qe-texto">
       <span class="caveat">Quem ensina</span>
@@ -723,7 +802,7 @@
       <p class="oferta__preco">R$ 97,00</p>
       <p class="oferta__ou">ou</p>
       <p class="oferta__parcela">12x de R$ 10,03</p>
-      <a href="#" class="btn btn--block" style="font-size:1.1rem; padding:1.1rem">Quero acessar o método agora</a>
+      <a href="https://pay.kiwify.com.br/mgT4m4Q" target="_blank" rel="noopener" onclick="fbq('track', 'InitiateCheckout')" class="btn btn--block" style="font-size:1.1rem; padding:1.1rem">Quero acessar o método agora</a>
       <p class="oferta__rodape">Acesso imediato após confirmação · 90 dias de garantia</p>
     </div>
   </div>
@@ -779,7 +858,7 @@
     <h2>Suas próximas compras podem estar acumulando milhas agora.</h2>
     <p>O processo existe. O método está documentado. A garantia cobre o risco. O que falta é o primeiro passo.</p>
     <p class="cta-final__parcela">12x de R$ 10,03 · Acesso imediato · 90 dias de garantia em dobro</p>
-    <a href="#oferta" class="btn" style="font-size:1.1rem; padding:1.1rem 2.5rem">Acessar o método — R$ 97,00</a>
+    <a href="https://pay.kiwify.com.br/mgT4m4Q" target="_blank" rel="noopener" onclick="fbq('track', 'InitiateCheckout')" class="btn" style="font-size:1.1rem; padding:1.1rem 2.5rem">Acessar o método — R$ 97,00</a>
   </div>
 </section>
 
