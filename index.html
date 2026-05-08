@@ -127,8 +127,27 @@
     .foto-simples img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 
     .foto-simples--monaco { height: 420px; }
-    .foto-simples--dubrovnik { height: 500px; background: #1a2e1a; }
-    .foto-simples--dubrovnik img { object-fit: contain; object-position: center center; background: #1a2e1a; }
+    /* Galeria de viagens — 3 fotos lado a lado, sem corte */
+    .galeria-viagens {
+      display: flex;
+      gap: 0;
+      background: #0f1e0f;
+      overflow: hidden;
+    }
+    .galeria-viagens__item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0f1e0f;
+    }
+    .galeria-viagens__item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
 
     /* ══ FOTO COM TEXTO — proporção áurea ══
        Altura: 61.8vh (~618px). Texto na linha 61.8% de cima = zona áurea inferior.
@@ -228,8 +247,8 @@
       z-index: 0;
     }
     .para-quem .container { position: relative; z-index: 1; }
-    .para-quem__header h2 { color: var(--branco); }
-    .para-quem__header .caveat { color: var(--ambar); }
+    .para-quem__header h2 { color: var(--ambar); text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
+    .para-quem__header .caveat { color: var(--ambar); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
     .para-quem__header { text-align: center; margin-bottom: 2.5rem; }
     .para-quem__header h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--verde-musgo); margin-bottom: 0.5rem; }
 
@@ -280,8 +299,9 @@
     /* ══ QUEM ENSINA ══ */
     .quem-ensina { background: var(--offwhite); }
     .quem-ensina .container-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-    .qe-foto { border-radius: 20px; overflow: hidden; height: 540px; }
-    .qe-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .qe-fotos { display: flex; gap: 1rem; align-items: flex-start; }
+    .qe-foto { border-radius: 20px; overflow: hidden; flex: 1; }
+    .qe-foto img { width: 100%; height: auto; display: block; object-fit: contain; }
     .qe-texto .caveat { margin-bottom: 0.5rem; }
     .qe-texto h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--verde-musgo); margin-bottom: 0.2rem; }
     .qe-subtitulo { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracota); margin-bottom: 1.2rem; }
@@ -350,7 +370,8 @@
       .mec-cards { grid-template-columns: 1fr; }
       .para-grid { grid-template-columns: 1fr; }
       .quem-ensina .container-wide { grid-template-columns: 1fr; }
-      .qe-foto { height: 320px; }
+      .qe-fotos { flex-direction: row; }
+      .galeria-viagens { flex-direction: column; }
       .qe-stats { grid-template-columns: 1fr 1fr; }
       .foto-simples { height: 300px; }
       .foto-simples--monaco { height: 260px; }
@@ -642,8 +663,13 @@
      FOTO ASPIRACIONAL — Dubrovnik
      (entre aulas e depoimentos)
 ══════════════════════════════ -->
-<div class="foto-simples foto-simples--dubrovnik">
-  <img src="fotos/dubrovnik.jpeg" alt="Bruna Araujo em Dubrovnik, Croácia" />
+<div class="galeria-viagens">
+  <div class="galeria-viagens__item">
+    <img src="fotos/dubrovnik.jpeg" alt="Bruna Araujo em Dubrovnik, Croácia" />
+  </div>
+  <div class="galeria-viagens__item">
+    <img src="fotos/foto em persepolis.jpeg" alt="Bruna Araujo em Persépolis, Irã" />
+  </div>
 </div>
 
 <!-- ══════════════════════════════
@@ -675,8 +701,13 @@
 ══════════════════════════════ -->
 <section class="quem-ensina">
   <div class="container-wide">
-    <div class="qe-foto">
-      <img src="fotos/execklm.JPG" alt="Bruna Araujo na classe executiva KLM" />
+    <div class="qe-fotos">
+      <div class="qe-foto">
+        <img src="fotos/foto com passaporte.jpeg" alt="Bruna Araujo com passaporte brasileiro" />
+      </div>
+      <div class="qe-foto">
+        <img src="fotos/execklm.JPG" alt="Bruna Araujo na classe executiva KLM" />
+      </div>
     </div>
     <div class="qe-texto">
       <span class="caveat">Quem ensina</span>
