@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gabriela&family=Caveat:wght@400;600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel — Eu Junto Milhas (533798645348320) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '533798645348320');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=533798645348320&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- Fim Meta Pixel -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -247,7 +266,7 @@
       z-index: 0;
     }
     .para-quem .container { position: relative; z-index: 1; }
-    .para-quem__header h2 { color: var(--ambar); text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
+    .para-quem__header h2 { color: var(--ambar) !important; text-shadow: 0 2px 16px rgba(0,0,0,0.9); }
     .para-quem__header .caveat { color: var(--ambar); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
     .para-quem__header { text-align: center; margin-bottom: 2.5rem; }
     .para-quem__header h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--verde-musgo); margin-bottom: 0.5rem; }
@@ -783,7 +802,7 @@
       <p class="oferta__preco">R$ 97,00</p>
       <p class="oferta__ou">ou</p>
       <p class="oferta__parcela">12x de R$ 10,03</p>
-      <a href="#" class="btn btn--block" style="font-size:1.1rem; padding:1.1rem">Quero acessar o método agora</a>
+      <a href="https://pay.kiwify.com.br/mgT4m4Q" target="_blank" rel="noopener" onclick="fbq('track', 'InitiateCheckout')" class="btn btn--block" style="font-size:1.1rem; padding:1.1rem">Quero acessar o método agora</a>
       <p class="oferta__rodape">Acesso imediato após confirmação · 90 dias de garantia</p>
     </div>
   </div>
@@ -839,7 +858,7 @@
     <h2>Suas próximas compras podem estar acumulando milhas agora.</h2>
     <p>O processo existe. O método está documentado. A garantia cobre o risco. O que falta é o primeiro passo.</p>
     <p class="cta-final__parcela">12x de R$ 10,03 · Acesso imediato · 90 dias de garantia em dobro</p>
-    <a href="#oferta" class="btn" style="font-size:1.1rem; padding:1.1rem 2.5rem">Acessar o método — R$ 97,00</a>
+    <a href="https://pay.kiwify.com.br/mgT4m4Q" target="_blank" rel="noopener" onclick="fbq('track', 'InitiateCheckout')" class="btn" style="font-size:1.1rem; padding:1.1rem 2.5rem">Acessar o método — R$ 97,00</a>
   </div>
 </section>
 
