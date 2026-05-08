@@ -127,7 +127,8 @@
     .foto-simples img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 
     .foto-simples--monaco { height: 420px; }
-    .foto-simples--dubrovnik { height: 500px; }
+    .foto-simples--dubrovnik { height: 500px; background: #1a2e1a; }
+    .foto-simples--dubrovnik img { object-fit: contain; object-position: center center; background: #1a2e1a; }
 
     /* ══ FOTO COM TEXTO — proporção áurea ══
        Altura: 61.8vh (~618px). Texto na linha 61.8% de cima = zona áurea inferior.
@@ -212,7 +213,23 @@
     .hon-faz strong { color: var(--verde-musgo); }
 
     /* ══ PARA QUEM É ══ */
-    .para-quem { background: #ede9e3; }
+    .para-quem {
+      position: relative;
+      background-image: url('fotos/nice.jpg');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center center;
+    }
+    .para-quem::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 22, 10, 0.72);
+      z-index: 0;
+    }
+    .para-quem .container { position: relative; z-index: 1; }
+    .para-quem__header h2 { color: var(--branco); }
+    .para-quem__header .caveat { color: var(--ambar); }
     .para-quem__header { text-align: center; margin-bottom: 2.5rem; }
     .para-quem__header h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--verde-musgo); margin-bottom: 0.5rem; }
 
